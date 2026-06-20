@@ -69,7 +69,7 @@ class TestGame(unittest.TestCase):
             result, text = self.capture(game.play_round, settings)
         self.assertEqual(result, 105)
         self.assertIn("Hint", text)
-        self.assertIn("Invalid guess", text)
+        self.assertIn("Guess must be 3 digits", text)
 
     def test_play_round_loses(self):
         settings = base_settings()

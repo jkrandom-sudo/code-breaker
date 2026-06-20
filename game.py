@@ -91,8 +91,12 @@ def play_round(settings):
                 _print(t(lang, "hint", pos=pos + 1, digit=digit))
                 snd.correct()
             continue
-        if not core.validate_guess(guess, difficulty):
-            _print(t(lang, "invalid_guess"))
+        error = core.guess_validation_error(guess, difficulty)
+        if error:
+            if error == "invalid_length":
+                _print(t(lang, error, length=cfg["length"]))
+            else:
+                _print(t(lang, error))
             snd.incorrect()
             continue
 

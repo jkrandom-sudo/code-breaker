@@ -33,6 +33,21 @@ def validate_guess(guess, difficulty):
     return True
 
 
+def guess_validation_error(guess, difficulty):
+    """Return a specific error key for an invalid guess, or None if valid."""
+    cfg = config(difficulty)
+    guess = guess.strip()
+    if not guess:
+        return "invalid_empty"
+    if len(guess) != cfg["length"]:
+        return "invalid_length"
+    if not guess.isdigit():
+        return "invalid_digits"
+    if cfg["unique"] and len(set(guess)) != len(guess):
+        return "invalid_duplicate"
+    return None
+
+
 def feedback(secret, guess):
     exact = sum(a == b for a, b in zip(secret, guess))
     secret_counts = {}
